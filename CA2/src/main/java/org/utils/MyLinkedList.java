@@ -22,6 +22,7 @@ public class MyLinkedList<T> implements Iterable<T> {
         }
     }
 
+
     public void removeNode(T data) {
         Node<T> nodeToDelete = new Node<>(data);
 

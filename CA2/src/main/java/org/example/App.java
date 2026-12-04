@@ -14,7 +14,9 @@ import java.time.LocalDate;
 
 /**
  * JavaFX App
+ *
  */
+//
 public class App extends Application {
 
     public static AuctionLotSystemAPI auctionLotSystemAPI = new AuctionLotSystemAPI();

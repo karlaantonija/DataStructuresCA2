@@ -1,11 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
 
 <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="643.0" prefWidth="731.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.controllers.HomepageController">
    <children>
       <Button fx:id="addAuctionLotPageButton" layoutX="292.0" layoutY="172.0" mnemonicParsing="false" onAction="#addAuctionLotView" text="Add Auction Lot and Bid" />
-      <Button fx:id="addBidderPageButton" layoutX="323.0" layoutY="247.0" mnemonicParsing="false" onAction="#addBidderView" text="Add a Bidder" />
+      <Button fx:id="addBidderPageButton" layoutX="322.0" layoutY="224.0" mnemonicParsing="false" onAction="#addBidderView" text="Add a Bidder" />
+      <Button fx:id="searchAuctionLotScene" layoutX="297.0" layoutY="278.0" mnemonicParsing="false" onAction="#searchAuctionLotsView" text="Search for Auction Lot" />
+      <Button fx:id="searchBidderScene" layoutX="311.0" layoutY="332.0" mnemonicParsing="false" onAction="#searchBiddersView" text="Search for Bidder" />
+      <Label layoutX="231.0" layoutY="68.0" text="Auction Lot System">
+         <font>
+            <Font name="Arial Black" size="25.0" />
+         </font>
+      </Label>
+      <Button fx:id="quitButton" layoutX="346.0" layoutY="395.0" mnemonicParsing="false" text="Quit" />
    </children>
 </Pane>
