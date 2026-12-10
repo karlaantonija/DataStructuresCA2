@@ -1,0 +1,41 @@
+/*Label{*/
+/*    -fx-text-fill: pink;*/
+/*}*/
+
+/*Pane{*/
+/*    -fx-background-color: #fbf6f2;*/
+/*}*/
+
+/*Button{*/
+/*    -fx-background-color: #d2f8f7;*/
+/*    -fx-border-color: white;*/
+/*    -fx-text-fill: #fd8da2*/
+/*;*/
+/*}*/
+
+
+Pane {
+    -fx-background-color: #F5F0FA;
+}
+
+Label{
+    -fx-text-fill: #bd6f9b;
+    -fx-font-weight: bold ;
+}
+
+.button {
+    -fx-background-color: #D9E4F5;
+    -fx-text-fill: #4A3F6B;
+    -fx-border-color: #B9A7D9;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-padding: 8 20 8 20;
+    -fx-cursor: hand;
+}
+
+.button:hover   { -fx-background-color: #E8D9F1; }
+.button:pressed { -fx-background-color: #F2C6DE; }
+
+#quitButton {
+    -fx-background-color: #F7D6E4;
+}
