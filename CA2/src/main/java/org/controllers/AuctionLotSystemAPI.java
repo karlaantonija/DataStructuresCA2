@@ -6,8 +6,8 @@ import org.utils.MyLinkedList;
 
 public class AuctionLotSystemAPI {
 
-    private final MyLinkedList<AuctionLot> auctionLotList = new MyLinkedList<>();
-    private final MyLinkedList<Bidder> bidderList = new MyLinkedList<>();
+    public static MyLinkedList<AuctionLot> auctionLotList = new MyLinkedList<>();
+    public static MyLinkedList<Bidder> bidderList = new MyLinkedList<>();
 
     //auction lot identifier needed for hashing
     private int nextAuctionLotId = 1;
