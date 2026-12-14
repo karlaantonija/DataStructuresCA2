@@ -2,6 +2,7 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.TextArea?>
@@ -10,25 +11,31 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="641.0" prefWidth="732.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.controllers.AuctionLotController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="641.0" prefWidth="732.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.controllers.SearchAuctionController">
     <children>
       <VBox layoutX="516.0" layoutY="82.0" prefHeight="522.0" prefWidth="193.0">
          <children>
             <Label text="Search by Name:" />
-              <TextField fx:id="ALsearchBar" prefHeight="25.0" prefWidth="162.0" />
+              <TextField fx:id="searchName" prefHeight="25.0" prefWidth="162.0" />
             <Label />
             <Label text="Search by Type:" />
-            <ComboBox fx:id="ALsearchType" prefHeight="25.0" prefWidth="189.0" />
+            <ComboBox fx:id="searchType" prefHeight="25.0" prefWidth="189.0" />
             <Label />
+            <Button fx:id="clearTypeButton" mnemonicParsing="false" onAction="#clearTypeButtonClick" prefHeight="19.0" prefWidth="48.0" text="Clear" />
             <Label />
-            <Label text="Search by Year:" />
-            <ComboBox fx:id="ALsearchYear" prefHeight="25.0" prefWidth="188.0" />
+            <Label text="Search by Year of Origin:" />
+            <DatePicker fx:id="searchYear" prefHeight="25.0" prefWidth="188.0" />
             <Label />
+            <Label text="Search by Price:" />
+            <TextField fx:id="searchMaxPrice" />
             <Label />
             <Label text="Sort the Options:" />
-            <ComboBox fx:id="ALsortOptions" prefHeight="25.0" prefWidth="191.0" />
+            <ComboBox fx:id="sortOptions" prefHeight="25.0" prefWidth="191.0" />
             <Label />
-              <Button fx:id="ALsearchButton" mnemonicParsing="false" prefHeight="25.0" prefWidth="58.0" text="Search" />
+            <Button fx:id="clearSortButton" mnemonicParsing="false" onAction="#clearSortButtonClick" prefHeight="22.0" prefWidth="48.0" text="Clear" />
+            <Label />
+            <Label />
+              <Button fx:id="searchButton" mnemonicParsing="false" onAction="#searchButtonClick" prefHeight="25.0" prefWidth="58.0" text="Search" />
          </children>
       </VBox>
       <Label layoutX="224.0" layoutY="21.0" text="Search for Auction Lots">
@@ -36,8 +43,8 @@
             <Font name="Arial Black" size="22.0" />
          </font>
       </Label>
-      <Button fx:id="ALsearchBackButton" layoutX="23.0" layoutY="25.0" mnemonicParsing="false" onAction="#backButtonClick" text="Back" />
-      <TextArea fx:id="ALsearchDetailsArea" layoutX="259.0" layoutY="82.0" prefHeight="522.0" prefWidth="251.0" />
-        <ListView fx:id="ALsearchListView" layoutX="14.0" layoutY="82.0" prefHeight="522.0" prefWidth="237.0" />
+      <Button fx:id="backButton" layoutX="23.0" layoutY="25.0" mnemonicParsing="false" onAction="#backButtonClick" text="Back" />
+      <TextArea fx:id="searchDetailsArea" layoutX="259.0" layoutY="82.0" prefHeight="522.0" prefWidth="251.0" />
+        <ListView fx:id="searchListView" layoutX="14.0" layoutY="82.0" onContextMenuRequested="#selectItem" onMouseClicked="#selectItem" prefHeight="522.0" prefWidth="237.0" />
     </children>
 </Pane>

@@ -38,18 +38,11 @@ public class App extends Application {
 
     private static void sampleTests() {
 
-        auctionLotSystemAPI.addAuctionLot(
-                new AuctionLot("Karla's Couch", "Hard surface blue couch", "Furniture",
-                        LocalDate.of(2006,6,25), 150, "url link")
-        );
+        auctionLotSystemAPI.addAuctionLot(new AuctionLot("Karla's Couch", "Hard surface blue couch", "Furniture", LocalDate.of(2006,6,25), 150, "url link"));
+        auctionLotSystemAPI.addAuctionLot(new AuctionLot("Karla's Vase", "flower/animal designs", "Porcelain" ,LocalDate.of(2007,10,6), 10, "url link"));
+        auctionLotSystemAPI.addAuctionLot(new AuctionLot("Karla's Painting", "plantsss", "Art", LocalDate.of(1965,6,30), 150, "url link"));
+        auctionLotSystemAPI.addAuctionLot(new AuctionLot("Aimee's Vase", "much nicer than Karla's vase", "Porcelain", LocalDate.of(2026,12,12), 360, "url link"));
 
-        auctionLotSystemAPI.addAuctionLot(
-                new AuctionLot("Karla's Vase", "flower/animal designs", "Porcelain" ,LocalDate.of(2007,10,6), 10, "url link")
-        );
-
-        auctionLotSystemAPI.addAuctionLot(
-                new AuctionLot("Karla's Painting", "plantsss", "art", LocalDate.of(1965,6,30), 150, "url link")
-        );
     }
 
     public static void setRoot(String fxml) throws IOException {

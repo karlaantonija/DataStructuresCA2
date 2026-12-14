@@ -1,5 +1,7 @@
 package org.utils;
 
+import org.models.AuctionLot;
+
 import java.util.Comparator;
 
 public class MySearch {
@@ -59,7 +61,7 @@ public class MySearch {
 
     }
 
-    static <T> T binarySearchNode(Node<T> head, T data, Comparator<T> c) {
+    public static <T> T binarySearchNode(Node<T> head, T data, Comparator<T> c) {
         Node<T> start = head;
         Node<T> last = null;
 
@@ -102,20 +104,22 @@ public class MySearch {
 
             if (c.compare(mid.data, data) == 0) {
                 // node found - look for lower bound
-                while (c.compare(mid.next.data, data) == 0) {
-                    mid = mid.next;
-                    if (mid.next == null) {
-                        break;
+                if (mid.next != null) {
+                    while (c.compare(mid.next.data, data) == 0) {
+                        mid = mid.next;
+                        if (mid.next == null) {
+                            break;
+                        }
                     }
                 }
                 return mid;
             } else if (start == last) {
                 break;
             } else if (c.compare(mid.data, data) < 0) {
-                // upper area
+                // lower area
                 start = mid.next;
             } else if (c.compare(mid.data, data) > 0) {
-                // lower area
+                // upper area
                 last = mid;
             }
 
@@ -158,8 +162,11 @@ public class MySearch {
         return null;
     }
 
-    static <T> MyLinkedList<T> searchForList2(Node<T> head, T data, Comparator<T> c) {
-        MySort.insertionSort(head, c);
+    public static <T> MyLinkedList<T> searchForList(Node<T> head, T data, Comparator<T> c) {
+        //head = MySort.insertionSort(head, c);
+
+//        System.out.println("\n sorted list:");
+//        MySort.printlist((Node<AuctionLot>) head);
 
         Node<T> upperBound = getUpperBound(head, data, c);
         Node<T> lowerBound = getLowerBound(head, data, c);
@@ -175,17 +182,21 @@ public class MySearch {
 
         searchResults.add(upperBound.data);
 
-        while (c.compare(upperBound.next.data, lowerBound.data) == 0) {
-            upperBound = upperBound.next;
-            searchResults.add(upperBound.data);
+        if (upperBound.next != null) {
+            while (c.compare(upperBound.next.data, lowerBound.data) == 0) {
+                upperBound = upperBound.next;
+                Node<T> newNode = new Node<>(upperBound.data);
+                newNode.next = null;
+                searchResults.add(newNode.data);
 
-            if (upperBound.next == null) {
-                break;
+                if (upperBound.next == null) {
+                    break;
+                }
             }
         }
 
         // clearing last items .next from initial list
-        upperBound.next = null;
+        //upperBound.next = null;
 
         return searchResults;
 

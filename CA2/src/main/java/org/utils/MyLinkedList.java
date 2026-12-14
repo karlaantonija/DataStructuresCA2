@@ -1,5 +1,9 @@
 package org.utils;
 
+import javafx.scene.control.TreeItem;
+import org.example.App;
+import org.models.AuctionLot;
+
 import java.util.Iterator;
 import java.util.Objects;
 
@@ -64,6 +68,17 @@ public class MyLinkedList<T> implements Iterable<T> {
         }
 
     }
+
+//    public void clearList() {
+//        Node<T> current = first;
+//
+//        while (current.next != null) {
+//            Node<T> toDelete = current;
+//            current = current.next;
+//            removeNode(toDelete.data);
+//
+//        }
+//    }
 
     public void printList() {
         Node<T> currNode = this.first;
