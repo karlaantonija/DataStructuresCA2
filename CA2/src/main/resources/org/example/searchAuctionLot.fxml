@@ -4,9 +4,10 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.TreeView?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
@@ -26,16 +27,21 @@
             <Label text="Search by Year of Origin:" />
             <DatePicker fx:id="searchYear" prefHeight="25.0" prefWidth="188.0" />
             <Label />
-            <Label text="Search by Price:" />
+            <Button fx:id="clearDateButton" mnemonicParsing="false" onAction="#clearDateButtonClick" prefHeight="22.0" prefWidth="48.0" text="Clear" />
+            <Label />
+            <Label text="Search by Max Price:" />
             <TextField fx:id="searchMaxPrice" />
             <Label />
+              <Button fx:id="searchButton" mnemonicParsing="false" onAction="#searchButtonClick" prefHeight="25.0" prefWidth="58.0" text="Search" />
+            <Label />
+            <Label />
             <Label text="Sort the Options:" />
-            <ComboBox fx:id="sortOptions" prefHeight="25.0" prefWidth="191.0" />
+            <ComboBox fx:id="sortOptions" onAction="#sortChanged" prefHeight="25.0" prefWidth="191.0" />
+            <Label />
+            <ToggleButton fx:id="ascendingButton" mnemonicParsing="false" onAction="#ascendingButtonClick" text="Ascending" />
             <Label />
             <Button fx:id="clearSortButton" mnemonicParsing="false" onAction="#clearSortButtonClick" prefHeight="22.0" prefWidth="48.0" text="Clear" />
             <Label />
-            <Label />
-              <Button fx:id="searchButton" mnemonicParsing="false" onAction="#searchButtonClick" prefHeight="25.0" prefWidth="58.0" text="Search" />
          </children>
       </VBox>
       <Label layoutX="224.0" layoutY="21.0" text="Search for Auction Lots">
@@ -45,6 +51,6 @@
       </Label>
       <Button fx:id="backButton" layoutX="23.0" layoutY="25.0" mnemonicParsing="false" onAction="#backButtonClick" text="Back" />
       <TextArea fx:id="searchDetailsArea" layoutX="259.0" layoutY="82.0" prefHeight="522.0" prefWidth="251.0" />
-        <ListView fx:id="searchListView" layoutX="14.0" layoutY="82.0" onContextMenuRequested="#selectItem" onMouseClicked="#selectItem" prefHeight="522.0" prefWidth="237.0" />
+      <TreeView fx:id="treeView" layoutX="16.0" layoutY="82.0" onContextMenuRequested="#selectItem" onMouseClicked="#selectItem" prefHeight="522.0" prefWidth="227.0" />
     </children>
 </Pane>
