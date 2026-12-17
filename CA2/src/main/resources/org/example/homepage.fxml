@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="643.0" prefWidth="731.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.controllers.HomepageController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="643.0" prefWidth="731.0" styleClass="page-background" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.controllers.HomepageController">
    <children>
       <Button fx:id="addAuctionLotPageButton" layoutX="280.0" layoutY="149.0" mnemonicParsing="false" onAction="#addAuctionLotView" stylesheets="@style.css" text="Add Auction Lot and Bid" />
       <Button fx:id="addBidderPageButton" layoutX="310.0" layoutY="200.0" mnemonicParsing="false" onAction="#addBidderView" text="Add a Bidder" />
@@ -16,6 +16,6 @@
             <Font name="Bookman Old Style" size="25.0" />
          </font>
       </Label>
-      <Button fx:id="quitButton" layoutX="332.0" onAction="#quitPage" layoutY="358.0" mnemonicParsing="false" text="Quit" />
+      <Button fx:id="quitButton" layoutX="332.0" layoutY="358.0" mnemonicParsing="false" onAction="#quitPage" text="Quit" />
    </children>
 </Pane>

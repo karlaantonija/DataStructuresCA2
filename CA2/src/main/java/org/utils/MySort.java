@@ -1,6 +1,7 @@
 package org.utils;
 
 import org.models.AuctionLot;
+import org.models.Bidder;
 
 import java.util.Comparator;
 
@@ -42,12 +43,23 @@ public class MySort {
     }
 
 
-    // Function to print linked list
+    // Function to print AL linked list
     public static void printlist(Node<AuctionLot> head)
     {
         while (head != null)
         {
             System.out.println(head.data.title + " " + head.data.type + " " + head.data.dateOfOrigin.getYear() + " " + head.data.askingPrice);
+            head = head.next;
+        }
+    }
+
+
+    // Function to print Bidder linked list
+    public static void printBidderlist(Node<Bidder> head)
+    {
+        while (head != null)
+        {
+            System.out.println(head.data.name + " " + head.data.address);
             head = head.next;
         }
     }
