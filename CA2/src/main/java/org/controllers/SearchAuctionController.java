@@ -11,12 +11,9 @@ import org.utils.MyLinkedList;
 import org.utils.MySearch;
 import org.utils.MySort;
 
-import java.awt.*;
 import java.io.IOException;
-import java.time.LocalDate;
 import java.util.Objects;
 
-import static java.lang.Double.compare;
 import static org.utils.MySort.printlist;
 
 public class SearchAuctionController {
@@ -26,16 +23,21 @@ public class SearchAuctionController {
     public TextField searchMaxPrice;
     
     public ComboBox<String> sortOptions;
-    
+    public ToggleButton ascendingButton;
+
     public Button searchButton;
-    
-    public Button backButton;
+
     
     public TextArea searchDetailsArea;
     public ListView<AuctionLot> searchListView;
+    public TreeView<AuctionLot> treeView;
 
     public Button clearTypeButton;
     public Button clearSortButton;
+    public Button clearDateButton;
+
+    public Button backButton;
+
 
     MyLinkedList<AuctionLot> searchResults;
 
@@ -50,16 +52,17 @@ public class SearchAuctionController {
         AuctionLot ALtoSearchFor = new AuctionLot(searchName.getText(), "", searchType.getValue(), searchYear.getValue(), !Objects.equals(searchMaxPrice.getText(), "") ? Double.parseDouble(searchMaxPrice.getText()) : 0,"");
 
         // clear list view and details area
-        searchListView.getItems().clear();
+        //searchListView.getItems().clear();
         searchDetailsArea.setText("");
 
         // create empty list for search results / reset previous search results list
         searchResults = new MyLinkedList<>();
 
-        // search partially by name
-        if (!searchName.getText().isEmpty()) {
+        // search partially by name and max price
+        if (!searchName.getText().isEmpty() || !searchMaxPrice.getText().isEmpty()) {
             for (AuctionLot au : AuctionLotSystemAPI.auctionLotList) {
-                if (au.title.toLowerCase().contains(searchName.getText().toLowerCase())) {
+                if ( (au.title.toLowerCase().contains(searchName.getText().toLowerCase())) &&
+                        (searchMaxPrice.getText().isEmpty() || au.askingPrice <= Double.parseDouble(searchMaxPrice.getText())) ) {
                     searchResults.add(au);
                 }
             }
@@ -89,15 +92,6 @@ public class SearchAuctionController {
 //            printlist(searchResults.first);
         }
 
-        // search by price
-        if (!Objects.equals(searchMaxPrice.getText(), "")) {
-            searchResults.first = MySort.insertionSort(searchResults.first, (a, b) -> Double.compare(a.askingPrice, b.askingPrice));
-
-            searchResults = MySearch.searchForList(searchResults.first, ALtoSearchFor, (a, b) -> Double.compare(a.askingPrice, b.askingPrice));
-//            System.out.println("\nfound by price:");
-//            printlist(searchResults.first);
-        }
-
         // Stop if search results are empty
         if (searchResults == null) {
             System.out.println("No matching items found");
@@ -105,44 +99,68 @@ public class SearchAuctionController {
             return;
         }
 
+        System.out.println("\nfound items:");
+        printlist(searchResults.first);
+
+        sortList();
+
+    }
+
+    public void sortList() {
         // sorting
         if (sortOptions.getValue() != null) {
             switch(sortOptions.getValue()) {
                 case "Name":
                     System.out.println("\nSorting by Name");
-                    searchResults.first = MySort.insertionSort(searchResults.first, (a, b) ->  a.title.compareTo(b.title));
+                    if (!ascendingButton.isSelected())
+                        searchResults.first = MySort.insertionSort(searchResults.first, (a, b) ->  a.title.compareTo(b.title));
+                    else
+                        searchResults.first = MySort.insertionSort(searchResults.first, (a, b) ->  b.title.compareTo(a.title));
                     break;
                 case "Type":
                     System.out.println("\nSorting by Type");
-                    searchResults.first = MySort.insertionSort(searchResults.first, (a, b) ->  a.type.compareTo(b.type));
+                    if (!ascendingButton.isSelected())
+                        searchResults.first = MySort.insertionSort(searchResults.first, (a, b) ->  a.type.compareTo(b.type));
+                    else
+                        searchResults.first = MySort.insertionSort(searchResults.first, (a, b) ->  b.type.compareTo(a.type));
                     break;
                 case "Year of Origin":
                     System.out.println("\nSorting by Year");
-                    searchResults.first = MySort.insertionSort(searchResults.first, (a, b) ->  a.dateOfOrigin.compareTo(b.dateOfOrigin));
+                    if (!ascendingButton.isSelected())
+                        searchResults.first = MySort.insertionSort(searchResults.first, (a, b) ->  a.dateOfOrigin.compareTo(b.dateOfOrigin));
+                    else
+                        searchResults.first = MySort.insertionSort(searchResults.first, (a, b) ->  b.dateOfOrigin.compareTo(a.dateOfOrigin));
                     break;
                 case "Price":
                     System.out.println("\nSorting by Price");
-                    searchResults.first = MySort.insertionSort(searchResults.first, (a, b) ->  Double.compare(a.askingPrice, b.askingPrice));
+                    if (!ascendingButton.isSelected())
+                        searchResults.first = MySort.insertionSort(searchResults.first, (a, b) ->  Double.compare(a.askingPrice, b.askingPrice));
+                    else
+                        searchResults.first = MySort.insertionSort(searchResults.first, (a, b) ->  Double.compare(b.askingPrice, a.askingPrice));
                     break;
             }
         } else {
             System.out.println("\nSorting by Default");
-            searchResults.first = MySort.insertionSort(searchResults.first, (a, b) ->  a.title.compareTo(b.title));
+            if (!ascendingButton.isSelected())
+                searchResults.first = MySort.insertionSort(searchResults.first, (a, b) ->  a.title.compareTo(b.title));
+            else
+                searchResults.first = MySort.insertionSort(searchResults.first, (a, b) ->  b.title.compareTo(a.title));
         }
-
-        System.out.println("\nfound items:");
-        printlist(searchResults.first);
-
 
         // display found items in list view
+        TreeItem<AuctionLot> rootItem = new TreeItem<>();
         for (AuctionLot au : searchResults) {
-            searchListView.getItems().add(au);
+            TreeItem<AuctionLot> newAL = new TreeItem<> (au);
+            rootItem.getChildren().add(newAL);
         }
 
+        treeView.setShowRoot(false);
+        treeView.setRoot(rootItem);
     }
 
+
     public void selectItem() {
-        AuctionLot selectedLot = searchListView.getSelectionModel().getSelectedItem();
+        AuctionLot selectedLot = treeView.getSelectionModel().getSelectedItem().getValue();
 
         searchDetailsArea.setText(
                 "Title: " + selectedLot.getTitle() +
@@ -164,5 +182,29 @@ public class SearchAuctionController {
 
     public void clearSortButtonClick(ActionEvent actionEvent) {
         sortOptions.setValue(null);
+        ascendingButton.setSelected(false);
+        ascendingButton.setText("Ascending");
+    }
+
+    public void clearDateButtonClick(ActionEvent actionEvent) {
+        searchYear.setValue(null);
+    }
+
+    public void ascendingButtonClick(ActionEvent actionEvent) {
+        if (ascendingButton.isSelected()) {
+            ascendingButton.setText("Descending");
+        } else {
+            ascendingButton.setText("Ascending");
+        }
+
+        if (searchResults != null) {
+            sortList();
+        }
+    }
+
+    public void sortChanged(ActionEvent contextMenuEvent) {
+        if (searchResults != null) {
+            sortList();
+        }
     }
 }
