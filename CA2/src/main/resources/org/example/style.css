@@ -19,6 +19,17 @@ Label{
     -fx-font-weight: bold ;
 }
 
+.page-background .button.clear-button {
+    -fx-background-color: #F7D6E4;
+    -fx-text-fill: #4A3F6B;
+    -fx-border-color: #B9A7D9;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-padding: 5 12 5 12;
+    -fx-cursor: hand;
+}
+
+
 .button {
     -fx-background-color: #D9E4F5;
     -fx-text-fill: #4A3F6B;
@@ -44,6 +55,12 @@ TextArea{
 }
 
 TextField{
+    -fx-text-fill: #4A3F6B;
+    -fx-border-color: #B9A7D9;
+    -fx-cursor: hand;
+}
+
+DatePicker{
     -fx-text-fill: #4A3F6B;
     -fx-border-color: #B9A7D9;
     -fx-cursor: hand;
@@ -78,3 +95,23 @@ ToggleButton{
 #clearAllButton {
     -fx-background-color: #F7D6E4;
 }
+
+
+/* DatePicker */
+.date-picker {
+    -fx-background-color: #E4EBFA;
+    -fx-border-color: #B9A7D9;
+}
+
+
+/* Calendar icon button */
+.date-picker > .arrow-button {
+    -fx-background-color: #D9E4F5;
+    -fx-background-radius: 0;
+}
+
+/* Calendar icon colour */
+.date-picker > .arrow-button > .arrow {
+    -fx-background-color: #4A3F6B;
+}
+
