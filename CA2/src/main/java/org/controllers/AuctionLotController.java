@@ -2,18 +2,16 @@ package org.controllers;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
 import org.example.App;
 import org.models.AuctionLot;
 import org.models.Bid;
-import org.utils.MyIterator;
+import org.models.Bidder;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 
 public class AuctionLotController {
 
@@ -32,6 +30,12 @@ public class AuctionLotController {
     public TreeView<Object> ALtreeView;
     public Button backButton;
 
+    // BID VARIABLES
+    public TextField BidAmountField;
+    public ComboBox<String> BidBidderField;
+    public Button BidAddButton;
+
+
     @FXML
     public void initialize() {
 
@@ -44,11 +48,15 @@ public class AuctionLotController {
             ALtypeBox.getItems().addAll("Porcelain","Art", "Furniture", "Tech", "Literature");
         }
 
+        // Add to bidder combo box
+        for (Bidder b : AuctionLotSystemAPI.bidderList) {
+            BidBidderField.getItems().add(String.format("%04d", b.bidderIdentifier)+ ": " + b.name);
+        }
+
 
         //for TreeView. If statement is necessary because this controller is used by homepage.fxml too, and it doesn't have a treeView.
         //It allows the user to select a campsite they added, so that they can add an auction lot to it.
         if (ALtreeView != null) {
-
             refreshTree();
             //TreeItem<Object> rootItem = new TreeItem<>("Auction Lots");
             //rootItem.setExpanded(true);
@@ -69,7 +77,6 @@ public class AuctionLotController {
 
     //ADDING METHODS
     public void addAuctionLot(ActionEvent event) {
-
         double askingPrice;
         try {
             askingPrice = Double.parseDouble(ALaskingPriceField.getText().trim());
@@ -86,6 +93,26 @@ public class AuctionLotController {
         refreshTree();
     }
 
+    public void addBid(ActionEvent actionEvent) {
+        double bidAmount;
+        try {
+            bidAmount = Double.parseDouble(BidAmountField.getText().trim());
+        } catch (NumberFormatException e) {
+            System.out.println("Amount must be a number");
+            return;
+        }
+
+        Bid bid = new Bid(bidAmount, LocalDateTime.now(), Integer.parseInt(BidBidderField.getValue().substring(0,4)));
+        AuctionLot al = (AuctionLot) ALtreeView.getSelectionModel().getSelectedItem().getValue();
+
+        al.addBid(bid);
+
+        BidAmountField.setText(null);
+        BidBidderField.setValue(null);
+
+        refreshTree();
+
+    }
 
     //SELECTING
     public void selectItem() {
@@ -97,9 +124,7 @@ public class AuctionLotController {
 
         Object obj = item.getValue();
         if (obj instanceof AuctionLot) {
-
             ALVboxForm.setVisible(false);
-
             bidVboxForm.setVisible(true);
 
             AuctionLot a = (AuctionLot) obj;
@@ -116,18 +141,28 @@ public class AuctionLotController {
             if (item == null) return;
         }
 
-
-
-        else if(obj instanceof Bid) {
-
+        else if(obj instanceof String && ((String) obj).contains("Bid")) {
+            System.out.println("BID CLICKED");
             ALVboxForm.setVisible(false);
-
             bidVboxForm.setVisible(false);
 
-            Bid bid = (Bid) obj;
+            // get bid key
+            String s = (String) obj;
+            int key = Integer.parseInt(s.substring(4));
 
+            // get auction lot parent
+            AuctionLot a = (AuctionLot) item.getParent().getValue();
+
+            // get bid with hashing
+            Bid bid = a.bidList.getBid(key);
+
+            // display bid information
+            LocalDateTime date = bid.dateTimeOfBid;
             detailsArea.setText(
-                    "Amount: " + bid.getAmount()
+                    "Amount: " + bid.getAmount() +
+                    "\nBidder ID: " + bid.bidderID +
+                    "\nDate: " + date.getDayOfMonth() + "-" + date.getMonthValue() + "-" + date.getYear() +
+                    "\nTime: " + date.getHour() + ":" + date.getMinute() + ":" + date.getSecond()
             );
             }
     }
@@ -145,9 +180,14 @@ public class AuctionLotController {
         TreeItem<Object> root = new TreeItem<>("Auction Lots");
         root.setExpanded(true);
 
-        MyIterator<AuctionLot> it = App.auctionLotSystemAPI.getAuctionLots().iterator();
-        while (it.hasNext()) {
-            root.getChildren().add(new TreeItem<>(it.next()));
+        for (AuctionLot currentLot : App.auctionLotSystemAPI.getAuctionLots()) {
+            TreeItem<Object> AuctionLotObject = new TreeItem<>(currentLot);
+
+            for (int i = 1; i <= currentLot.bidIDCounter-1; i++) {
+                AuctionLotObject.getChildren().add(new TreeItem<>("Bid " + i));
+            }
+            root.getChildren().add(AuctionLotObject);
+
         }
         ALtreeView.setRoot(root);
     }
@@ -155,4 +195,6 @@ public class AuctionLotController {
     public void backButtonClick()  throws IOException {
         App.setRoot("homepage");
     }
+
+
 }

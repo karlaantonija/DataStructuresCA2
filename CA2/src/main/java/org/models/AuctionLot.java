@@ -1,8 +1,9 @@
 package org.models;
 
-import org.utils.MyLinkedList;
+import org.utils.MyHashTable;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public class AuctionLot {
     public String title;
@@ -12,13 +13,16 @@ public class AuctionLot {
     public double askingPrice;
     public String image;
 
-    public String dateOfSale;
+    public Boolean isSold;
+
+    public LocalDateTime dateTimeOfSale;
     public double finalPrice;
 
     //auction lot identifier needed for hashing
     public int auctionLotIdentifier;
+    public int bidIDCounter = 1;
 
-    public MyLinkedList<Bid> bidList = new MyLinkedList<>();
+    public MyHashTable bidList;
 
     public AuctionLot(String title, String description, String type, LocalDate dateOfOrigin, double askingPrice, String image) {
         this.title = title;
@@ -27,6 +31,9 @@ public class AuctionLot {
         this.dateOfOrigin = dateOfOrigin;
         this.askingPrice = askingPrice;
         this.image = image;
+        this.isSold = false;
+
+        bidList = new MyHashTable(100);
     }
 
 
@@ -57,6 +64,12 @@ public class AuctionLot {
 
     public void setAuctionLotIdentifier(int auctionLotIdentifier) {
         this.auctionLotIdentifier = auctionLotIdentifier;
+    }
+
+    public void addBid(Bid bid) {
+        bid.bidID = bidIDCounter;
+        bidIDCounter++;
+        bidList.add(bid);
     }
 
 
