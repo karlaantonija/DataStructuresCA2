@@ -33,11 +33,7 @@ public class BidderController {
         //for TreeView. If statement is necessary because this controller is used by homepage.fxml too, and it doesn't have a treeView.
         //It allows the user to select a campsite they added, so that they can add a bidder lot to it.
         if (bidderTreeView != null) {
-            TreeItem<Object> rootItem = new TreeItem<>("Bidders");
-            rootItem.setExpanded(true);
-
-
-            bidderTreeView.setRoot(rootItem);
+            refreshTree();
 
             bidderTreeView.getSelectionModel()
                     .selectedItemProperty()

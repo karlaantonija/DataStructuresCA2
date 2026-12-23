@@ -65,6 +65,10 @@ public class App extends Application {
 
         Bid bid5 = new Bid(40, LocalDateTime.now(), 2);
         al2.addBid(bid5);
+        auctionLotSystemAPI.addBidder(new Bidder("Karla", "43 BlackHill", "0874636", "karla@gmail.com"));
+        auctionLotSystemAPI.addBidder(new Bidder("Aimee", "11 Scotland", "08936363", "aimee@gmail.com"));
+        auctionLotSystemAPI.addBidder(new Bidder("Amy", "12 Scotland", "08936353", "amy@gmail.com"));
+        auctionLotSystemAPI.addBidder(new Bidder("Klara", "44 BlackHill", "08936663", "klara@gmail.com"));
     }
 
     public static void setRoot(String fxml) throws IOException {
