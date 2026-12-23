@@ -88,9 +88,12 @@
                         <Label />
                         <TextField fx:id="BidAmountField" prefHeight="25.0" prefWidth="203.0" />
                         <Label />
+                        <Label text="Bidder:" />
+                        <ComboBox fx:id="BidBidderField" prefWidth="150.0" />
+                        <Label />
                         <HBox prefHeight="100.0" prefWidth="200.0">
                            <children>
-                              <Button fx:id="BidAddButton" mnemonicParsing="false" onAction="#addAuctionLot" text="Add" />
+                              <Button fx:id="BidAddButton" mnemonicParsing="false" onAction="#addBid" text="Add" />
                               <Label prefHeight="26.0" prefWidth="26.0" />
                               <Button fx:id="BidDeleteButton" mnemonicParsing="false" onAction="#removeAuctionLot" text="Delete " />
                            </children>

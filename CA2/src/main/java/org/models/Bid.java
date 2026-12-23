@@ -1,14 +1,19 @@
 package org.models;
 
+import java.time.LocalDateTime;
+
 public class Bid {
     public double amount;
-    public String dateOfBid;
+    public LocalDateTime dateTimeOfBid;
+    public int bidderID;
 
-    public Bid(double amount, String dateOfBid) {
+    public int bidID;
+
+    public Bid(double amount, LocalDateTime dateOfBid, int bidderID) {
         this.amount = amount;
-        this.dateOfBid = dateOfBid;
+        this.dateTimeOfBid = dateOfBid;
+        this.bidderID = bidderID;
     }
-
 
     //GETTERS AND SETTERS
     public double getAmount() {
@@ -19,11 +24,11 @@ public class Bid {
         this.amount = amount;
     }
 
-    public String getDateOfBid() {
-        return dateOfBid;
+    public LocalDateTime getDateOfBid() {
+        return dateTimeOfBid;
     }
 
-    public void setDateOfBid(String dateOfBid) {
-        this.dateOfBid = dateOfBid;
+    public void setDateOfBid(LocalDateTime dateOfBid) {
+        this.dateTimeOfBid = dateOfBid;
     }
 }
