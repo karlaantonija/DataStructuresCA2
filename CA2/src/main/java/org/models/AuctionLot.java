@@ -1,6 +1,7 @@
 package org.models;
 
 import org.utils.MyHashTable;
+import org.utils.MyLinkedList;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -64,6 +65,10 @@ public class AuctionLot {
 
     public void setAuctionLotIdentifier(int auctionLotIdentifier) {
         this.auctionLotIdentifier = auctionLotIdentifier;
+    }
+
+    public MyHashTable getBids() {
+        return bidList;
     }
 
     public void addBid(Bid bid) {

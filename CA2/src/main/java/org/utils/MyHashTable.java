@@ -84,4 +84,16 @@ public class MyHashTable implements Iterable {
    public Pair[] getList() {
       return hashTable;
    }
+
+   public boolean remove(Bid bid) {
+
+      //loops through the hashTable and checks whether the position contains a bid
+      for (int i = 0; i < hashTable.length; i++) {
+         if (hashTable[i] != null && hashTable[i].key == bid.bidID) { //compares its ID with the bid we want to remove
+            hashTable[i] = null; //sets position to null
+            return true; //returns true if removed
+         }
+      }
+      return false;
+   }
 }

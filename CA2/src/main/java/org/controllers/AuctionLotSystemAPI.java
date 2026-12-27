@@ -1,6 +1,7 @@
 package org.controllers;
 
 import org.models.AuctionLot;
+import org.models.Bid;
 import org.models.Bidder;
 import org.utils.MyLinkedList;
 
@@ -25,5 +26,10 @@ public class AuctionLotSystemAPI {
     public void addBidder(Bidder b) {
         b.setBidderIdentifier(nextBidderId++);
         bidderList.add(b);
+    }
+
+    //REMOVING METHODS
+    public boolean removeBid(AuctionLot auctionLot, Bid bid) {
+        return auctionLot.getBids().remove(bid);
     }
 }

@@ -1,24 +1,10 @@
-/*Label{*/
-/*    -fx-text-fill: pink;*/
-/*}*/
-
-/*Pane{*/
-/*    -fx-background-color: #fbf6f2;*/
-/*}*/
-
-/*Button{*/
-/*    -fx-background-color: #d2f8f7;*/
-/*    -fx-border-color: white;*/
-/*    -fx-text-fill: #fd8da2*/
-/*;*/
-/*}*/
-
 
 Label{
     -fx-text-fill: #bd6f9b;
     -fx-font-weight: bold ;
 }
 
+/*makes the clear button square and red*/
 .page-background .button.clear-button {
     -fx-background-color: #F7D6E4;
     -fx-text-fill: #4A3F6B;
@@ -27,6 +13,10 @@ Label{
     -fx-border-radius: 0;
     -fx-padding: 5 12 5 12;
     -fx-cursor: hand;
+}
+
+.page-background .label.blue-label {
+    -fx-text-fill: #6787b8;
 }
 
 
@@ -66,6 +56,7 @@ DatePicker{
     -fx-cursor: hand;
 }
 
+/*makes just the background light blue*/
 .page-background{
     -fx-background-color: #f6f9ff;
 }
@@ -96,6 +87,17 @@ ToggleButton{
     -fx-background-color: #F7D6E4;
 }
 
+#acceptHighestBid {
+    -fx-background-color: #F7D6E4;
+}
+
+#BidDeleteButton{
+    -fx-background-color: #F7D6E4;
+}
+
+#AldeleteButton{
+    -fx-background-color: #F7D6E4;
+}
 
 /* DatePicker */
 .date-picker {
