@@ -9,6 +9,7 @@ import org.example.App;
 import org.models.AuctionLot;
 import org.models.Bid;
 import org.models.Bidder;
+import org.utils.MyIterator;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -30,17 +31,31 @@ public class AuctionLotController {
     public TreeView<Object> ALtreeView;
     public Button backButton;
 
+    //SELLING AN AUCTION LOT
+    @FXML
+    private Button acceptHighestBid;
+    @FXML
+    private Label highestBidLabel;
+    @FXML
+    private Label highestBidderLabel;
+    @FXML
+    private Label saleStatusLabel;
+
     // BID VARIABLES
     public TextField BidAmountField;
     public ComboBox<String> BidBidderField;
     public Button BidAddButton;
 
+    public VBox BidDeleteForm;
+    public Button withdrawBidButton;
+
 
     @FXML
     public void initialize() {
 
-        if (bidVboxForm != null) {
-            bidVboxForm.setVisible(false);
+        if (ALVboxForm != null) {
+            hideAllForms();
+            ALVboxForm.setVisible(true);
         }
 
         //for Plot type combobox
@@ -49,8 +64,10 @@ public class AuctionLotController {
         }
 
         // Add to bidder combo box
-        for (Bidder b : AuctionLotSystemAPI.bidderList) {
-            BidBidderField.getItems().add(String.format("%04d", b.bidderIdentifier)+ ": " + b.name);
+        if (BidBidderField != null) {
+            for (Bidder b : AuctionLotSystemAPI.bidderList) {
+                BidBidderField.getItems().add(String.format("%04d", b.bidderIdentifier) + ": " + b.name);
+            }
         }
 
 
@@ -65,10 +82,8 @@ public class AuctionLotController {
             ALtreeView.getSelectionModel()
                     .selectedItemProperty()
                     .addListener((obs, oldItem, newItem) -> {
-
                         if (newItem != null) {
-                            System.out.println("Selected: "
-                                    + newItem.getValue());
+                            selectItem();
                         }
                     });
 
@@ -118,11 +133,12 @@ public class AuctionLotController {
     public void selectItem() {
         TreeItem<Object> item = ALtreeView.getSelectionModel().getSelectedItem();
 
-        if (item != null) {
-            System.out.println(item.getValue());
-        }
+        if (item == null) return;
 
         Object obj = item.getValue();
+
+        hideAllForms();
+
         if (obj instanceof AuctionLot) {
             ALVboxForm.setVisible(false);
             bidVboxForm.setVisible(true);
@@ -142,6 +158,7 @@ public class AuctionLotController {
         }
 
         else if(obj instanceof String && ((String) obj).contains("Bid")) {
+            BidDeleteForm.setVisible(true);
             System.out.println("BID CLICKED");
             ALVboxForm.setVisible(false);
             bidVboxForm.setVisible(false);
@@ -164,7 +181,16 @@ public class AuctionLotController {
                     "\nDate: " + date.getDayOfMonth() + "-" + date.getMonthValue() + "-" + date.getYear() +
                     "\nTime: " + date.getHour() + ":" + date.getMinute() + ":" + date.getSecond()
             );
-            }
+            } else{// the "Auction Lot" root node in TreeView: this is where you add a new Auction lot
+        ALVboxForm.setVisible(true);
+        detailsArea.setText("Select an Auction lot or Bid to view details.");
+    }
+    }
+
+    //SELLING AUCTION LOT METHODS
+    //TODO
+    public void acceptHighestBid(ActionEvent actionEvent) {
+
     }
 
     //REMOVING METHODS
@@ -172,6 +198,40 @@ public class AuctionLotController {
     //Kianna
     public void removeAuctionLot(MouseEvent event) {
 
+    }
+
+    //once plot is selected to be removed, it returns its AuctionLot and shows Yes/No confirmation.
+    public void removeBid(ActionEvent event) {
+        TreeItem<Object> selected = ALtreeView.getSelectionModel().getSelectedItem();
+
+        if (selected == null || !(selected.getValue() instanceof String)
+                || !((String) selected.getValue()).startsWith("Bid ")) {
+            detailsArea.setText("Select a Bid first");
+            return;
+        }
+
+        //returns whats selected. E.g. "Bid 2"
+        String bidText = (String) selected.getValue();
+        //removes first 4 characters. E.g. "2" and converts it into an int
+        int bidID = Integer.parseInt(bidText.substring(4));
+
+        //finds which auction lot owns the Bid
+        AuctionLot auctionLot = (AuctionLot) selected.getParent().getValue();
+        //retrieves the Bid using hashing
+        Bid bid = auctionLot.bidList.getBid(bidID);
+
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION,
+                "Remove " + bid.bidID + "?",
+                ButtonType.YES, ButtonType.NO);
+        confirm.showAndWait().ifPresent(answer -> {
+            if (answer == ButtonType.YES) {
+                boolean removed = App.auctionLotSystemAPI.removeBid(auctionLot, bid);
+                refreshTree();
+                hideAllForms();
+                ALVboxForm.setVisible(true);
+                detailsArea.setText(removed ? "Bid removed" : "Could not remove the Bid");
+            }
+        });
     }
 
     private void refreshTree() {
@@ -182,9 +242,15 @@ public class AuctionLotController {
 
         for (AuctionLot currentLot : App.auctionLotSystemAPI.getAuctionLots()) {
             TreeItem<Object> AuctionLotObject = new TreeItem<>(currentLot);
+            AuctionLotObject.setExpanded(true);
+
 
             for (int i = 1; i <= currentLot.bidIDCounter-1; i++) {
-                AuctionLotObject.getChildren().add(new TreeItem<>("Bid " + i));
+
+                Bid bid = currentLot.bidList.getBid(i);
+                if (bid != null) {
+                    AuctionLotObject.getChildren().add(new TreeItem<>("Bid " + i));
+                }
             }
             root.getChildren().add(AuctionLotObject);
 
@@ -192,9 +258,22 @@ public class AuctionLotController {
         ALtreeView.setRoot(root);
     }
 
+
+    private void hideAllForms() {
+        if (ALVboxForm != null) {
+            ALVboxForm.setVisible(false);
+        }
+
+        if (bidVboxForm != null) {
+            bidVboxForm.setVisible(false);
+        }
+
+        if (BidDeleteForm != null) {
+            BidDeleteForm.setVisible(false);
+        }
+    }
+
     public void backButtonClick()  throws IOException {
         App.setRoot("homepage");
     }
-
-
 }
