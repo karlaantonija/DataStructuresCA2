@@ -138,7 +138,7 @@ public class SearchBidderController {
         searchAddress.clear();
         sortOptions.setValue(null);
         ascendingButton.setSelected(false);
-        ascendingButton.setText("Ascending");
+        ascendingButton.setText("Asc ↑");
         BidderSearchTreeView.setRoot(null);
         searchDetailsArea.clear();
         searchResults = new MyLinkedList<>();
@@ -147,7 +147,7 @@ public class SearchBidderController {
 
     public void ascendingButtonClick(ActionEvent actionEvent) {
         if (ascendingButton.isSelected()) {
-            ascendingButton.setText("Desc ↓");
+            ascendingButton.setText("Des ↓");
         } else {
             ascendingButton.setText("Asc ↑");
         }

@@ -43,10 +43,9 @@
          <right>
             <VBox prefHeight="755.0" prefWidth="241.0" spacing="10.0" BorderPane.alignment="CENTER">
                <children>
-                  <Label />
+                  <Label text="SEARCH OPTIONS:" />
                   <Label text="Search by Name:" />
                     <TextField fx:id="searchName" prefHeight="25.0" prefWidth="162.0" />
-                  <Label prefHeight="4.0" prefWidth="39.0" />
                   <Label text="Search by Type:" />
                   <HBox prefHeight="28.0" prefWidth="221.0">
                      <children>
@@ -59,7 +58,6 @@
                         </Button>
                      </children>
                   </HBox>
-                  <Label />
                   <Label text="Search by Year of Origin:" />
                   <HBox prefHeight="35.0" prefWidth="221.0">
                      <children>
@@ -72,17 +70,18 @@
                         </Button>
                      </children>
                   </HBox>
-                  <Label />
                   <Label text="Search by Max Price:" />
                   <HBox prefHeight="17.0" prefWidth="221.0">
                      <children>
                         <TextField fx:id="searchMaxPrice" prefHeight="25.0" prefWidth="185.0" />
                         <Label prefHeight="17.0" prefWidth="35.0" />
-                          <Button fx:id="searchButton" mnemonicParsing="false" onAction="#searchButtonClick" prefHeight="25.0" prefWidth="27.0" styleClass="clear-button" text="X" />
+                          <Button fx:id="clearPriceButton" mnemonicParsing="false" onAction="#clearPriceButtonClick" prefHeight="25.0" prefWidth="27.0" styleClass="clear-button" text="X" />
                      </children>
                   </HBox>
+                  <Button fx:id="searchButton" mnemonicParsing="false" onAction="#searchButtonClick" prefHeight="35.0" prefWidth="79.0" text="Search" />
                   <Label />
-                  <Label text="Sort the Options:" />
+                  <Label text="SORT OPTIONS:" />
+                  <Label text="Sort by:" />
                   <HBox prefHeight="27.0" prefWidth="221.0">
                      <children>
                         <ComboBox fx:id="sortOptions" onAction="#sortChanged" prefHeight="25.0" prefWidth="140.0" />
@@ -96,7 +95,6 @@
                         </Button>
                      </children>
                   </HBox>
-                  <Label />
                   <Label />
                </children>
                <padding>

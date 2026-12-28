@@ -26,15 +26,14 @@ public class SearchAuctionController {
     public ToggleButton ascendingButton;
 
     public Button searchButton;
-
     
     public TextArea searchDetailsArea;
-    public ListView<AuctionLot> searchListView;
     public TreeView<AuctionLot> treeView;
 
     public Button clearTypeButton;
     public Button clearSortButton;
     public Button clearDateButton;
+    public Button clearPriceButton;
 
     public Button backButton;
 
@@ -52,7 +51,6 @@ public class SearchAuctionController {
         AuctionLot ALtoSearchFor = new AuctionLot(searchName.getText(), "", searchType.getValue(), searchYear.getValue(), !Objects.equals(searchMaxPrice.getText(), "") ? Double.parseDouble(searchMaxPrice.getText()) : 0,"");
 
         // clear list view and details area
-        //searchListView.getItems().clear();
         searchDetailsArea.setText("");
 
         // create empty list for search results / reset previous search results list
@@ -171,11 +169,12 @@ public class SearchAuctionController {
         );
     }
 
-
     public void backButtonClick(ActionEvent actionEvent) throws IOException {
         App.setRoot("homepage");
     }
 
+
+    // CLEAR METHODS
     public void clearTypeButtonClick(ActionEvent actionEvent) {
         searchType.setValue(null);
     }
@@ -183,18 +182,23 @@ public class SearchAuctionController {
     public void clearSortButtonClick(ActionEvent actionEvent) {
         sortOptions.setValue(null);
         ascendingButton.setSelected(false);
-        ascendingButton.setText("Ascending");
+        ascendingButton.setText("Asc ↑");
     }
 
     public void clearDateButtonClick(ActionEvent actionEvent) {
         searchYear.setValue(null);
     }
 
+    public void clearPriceButtonClick(ActionEvent actionEvent) {
+        searchMaxPrice.setText(null);
+    }
+
+    // OTHER METHODS
     public void ascendingButtonClick(ActionEvent actionEvent) {
         if (ascendingButton.isSelected()) {
-            ascendingButton.setText("Descending");
+            ascendingButton.setText("Des ↓");
         } else {
-            ascendingButton.setText("Ascending");
+            ascendingButton.setText("Asc ↑");
         }
 
         if (searchResults != null) {
@@ -207,4 +211,6 @@ public class SearchAuctionController {
             sortList();
         }
     }
+
+
 }

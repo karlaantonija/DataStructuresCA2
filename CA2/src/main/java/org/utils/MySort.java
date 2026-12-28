@@ -11,7 +11,6 @@ public class MySort {
         Node<T> sorted = null;
         Node<T> firstCurrent = headRef;
 
-
         while (firstCurrent != null) {
             Node<T> next = firstCurrent.next;
 
@@ -41,7 +40,6 @@ public class MySort {
 
         return headRef;
     }
-
 
     // Function to print AL linked list
     public static void printlist(Node<AuctionLot> head)
