@@ -1,9 +1,5 @@
 package org.utils;
 
-import javafx.scene.control.TreeItem;
-import org.example.App;
-import org.models.AuctionLot;
-
 import java.util.Iterator;
 import java.util.Objects;
 
@@ -38,7 +34,7 @@ public class MyLinkedList<T> implements Iterable<T> {
         prevNode.next = newNode;
     }
 
-    public void removeNode(T data) {
+    public boolean removeNode(T data) {
         Node<T> nodeToDelete = new Node<>(data);
 
         // If removing item is the first
@@ -67,6 +63,7 @@ public class MyLinkedList<T> implements Iterable<T> {
             //}
         }
 
+        return false;
     }
 
 //    public void clearList() {

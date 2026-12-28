@@ -88,6 +88,12 @@
                            </children>
                         </HBox>
                         <Button fx:id="acceptHighestBid" mnemonicParsing="false" onAction="#acceptHighestBid" text="Accept Highest Bid" />
+                        <Label layoutX="10.0" layoutY="10.0" prefHeight="48.0" prefWidth="175.0" text="Withdraw this Auction Lot" underline="true">
+                           <font>
+                              <Font name="Arial Bold Italic" size="14.0" />
+                           </font>
+                        </Label>
+                        <Button fx:id="withdrawALButton" mnemonicParsing="false" onAction="#removeAuctionLot" text="Withdraw" />
                         <Label prefHeight="48.0" prefWidth="175.0" text="Place a Bid" underline="true">
                            <font>
                               <Font name="Bookman Old Style Bold Italic" size="14.0" />

@@ -29,6 +29,10 @@ public class AuctionLotSystemAPI {
     }
 
     //REMOVING METHODS
+    public boolean removeAuctionLot(AuctionLot auctionLot) {
+        return auctionLotList.removeNode(auctionLot);
+    }
+
     public boolean removeBid(AuctionLot auctionLot, Bid bid) {
         return auctionLot.getBids().remove(bid);
     }
