@@ -51,7 +51,7 @@
             <VBox prefHeight="557.0" prefWidth="223.0" BorderPane.alignment="CENTER">
                <children>
                   <Label text="List of Bidders:" />
-                  <TreeView fx:id="bidderTreeView" prefHeight="566.0" prefWidth="248.0" />
+                  <TreeView fx:id="bidderTreeView" onContextMenuRequested="#selectItem" onMouseClicked="#selectItem" prefHeight="566.0" prefWidth="248.0" />
                </children>
                <padding>
                   <Insets bottom="15.0" left="10.0" right="5.0" top="15.0" />

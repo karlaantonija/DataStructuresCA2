@@ -29,22 +29,8 @@ public class BidderController {
     @FXML
     public void initialize() {
 
-
-        //for TreeView. If statement is necessary because this controller is used by homepage.fxml too, and it doesn't have a treeView.
-        //It allows the user to select a campsite they added, so that they can add a bidder lot to it.
         if (bidderTreeView != null) {
             refreshTree();
-
-            bidderTreeView.getSelectionModel()
-                    .selectedItemProperty()
-                    .addListener((obs, oldItem, newItem) -> {
-
-                        if (newItem != null) {
-                            System.out.println("Selected: "
-                                    + newItem.getValue());
-                        }
-                    });
-
         }
     }
 
@@ -52,9 +38,18 @@ public class BidderController {
     public void selectItem() {
         TreeItem<Object> item = bidderTreeView.getSelectionModel().getSelectedItem();
 
-        if (item != null) {
-            System.out.println(item.getValue());
-        }
+        if (item == null) return;
+
+        Bidder bidder = (Bidder) item.getValue();
+
+        bidderDetailsArea.setText(
+                "Bidder ID: " + bidder.bidderIdentifier +
+                        "\nName: " + bidder.name +
+                        "\nAddress: " + bidder.address +
+                        "\nTelephone: " + bidder.telephone +
+                        "\nEmail: " + bidder.email
+
+        );
     }
 
     //ADDING METHODS
