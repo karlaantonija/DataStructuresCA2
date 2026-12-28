@@ -195,9 +195,27 @@ public class AuctionLotController {
 
     //REMOVING METHODS
 
-    //Kianna
-    public void removeAuctionLot(MouseEvent event) {
+    public void removeAuctionLot(ActionEvent event) {
+        TreeItem<Object> selected = ALtreeView.getSelectionModel().getSelectedItem();
 
+        if (selected == null || !(selected.getValue() instanceof AuctionLot)) {
+            detailsArea.setText("Select an Auction Lot first");
+            return;
+        }
+
+        AuctionLot auctionLot = (AuctionLot) selected.getValue();
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION,
+                "Remove " + auctionLot.title + " and all its Bids?",
+                ButtonType.YES, ButtonType.NO);
+        confirm.showAndWait().ifPresent(answer -> {
+            if (answer == ButtonType.YES) {
+                App.auctionLotSystemAPI.removeAuctionLot(auctionLot);
+                refreshTree();
+                hideAllForms();
+                ALVboxForm.setVisible(true);
+                detailsArea.setText("Auction Lot removed");
+            }
+        });
     }
 
     //once plot is selected to be removed, it returns its AuctionLot and shows Yes/No confirmation.
