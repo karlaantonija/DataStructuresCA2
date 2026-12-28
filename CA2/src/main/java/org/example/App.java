@@ -84,4 +84,13 @@ public class App extends Application {
         launch();
     }
 
+    public static String getBidderNameFromId(int ID) {
+        for (Bidder b : auctionLotSystemAPI.getBidders()) {
+            if (b.bidderIdentifier == ID) {
+                return b.name;
+            }
+        }
+        return null;
+    }
+
 }

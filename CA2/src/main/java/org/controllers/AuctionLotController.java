@@ -32,14 +32,10 @@ public class AuctionLotController {
     public Button backButton;
 
     //SELLING AN AUCTION LOT
-    @FXML
-    private Button acceptHighestBid;
-    @FXML
-    private Label highestBidLabel;
-    @FXML
-    private Label highestBidderLabel;
-    @FXML
-    private Label saleStatusLabel;
+    public Button acceptHighestBid;
+    public Label highestBidLabel;
+    public Label highestBidderLabel;
+    public Label saleStatusLabel;
 
     // BID VARIABLES
     public TextField BidAmountField;
@@ -70,22 +66,8 @@ public class AuctionLotController {
             }
         }
 
-
-        //for TreeView. If statement is necessary because this controller is used by homepage.fxml too, and it doesn't have a treeView.
-        //It allows the user to select a campsite they added, so that they can add an auction lot to it.
         if (ALtreeView != null) {
             refreshTree();
-            //TreeItem<Object> rootItem = new TreeItem<>("Auction Lots");
-            //rootItem.setExpanded(true);
-            //ALtreeView.setRoot(rootItem);
-
-            ALtreeView.getSelectionModel()
-                    .selectedItemProperty()
-                    .addListener((obs, oldItem, newItem) -> {
-                        if (newItem != null) {
-                            selectItem();
-                        }
-                    });
 
         }
     }
@@ -108,7 +90,7 @@ public class AuctionLotController {
         refreshTree();
     }
 
-    public void addBid(ActionEvent actionEvent) {
+    public void addBidClick(ActionEvent actionEvent) {
         double bidAmount;
         try {
             bidAmount = Double.parseDouble(BidAmountField.getText().trim());
@@ -120,12 +102,16 @@ public class AuctionLotController {
         Bid bid = new Bid(bidAmount, LocalDateTime.now(), Integer.parseInt(BidBidderField.getValue().substring(0,4)));
         AuctionLot al = (AuctionLot) ALtreeView.getSelectionModel().getSelectedItem().getValue();
 
+        if (al.isSold) return;
+
         al.addBid(bid);
 
         BidAmountField.setText(null);
         BidBidderField.setValue(null);
 
+        selectItem();
         refreshTree();
+
 
     }
 
@@ -145,13 +131,34 @@ public class AuctionLotController {
 
             AuctionLot a = (AuctionLot) obj;
 
-            detailsArea.setText(
-                    "Title: " + a.getTitle() +
-                            "\nDescription: " + a.getDescription() +
-                            "\nOrigin Date: " + a.getDateOfOrigin() +
-                            "\nAsking Price: " + a.getAskingPrice() +
-                            "\nImage: " + a.getImage()
-            );
+            double highestAmount = 0;
+            String bidderName = "";
+
+            for (int i = 1; i <= a.bidIDCounter-1; i++) {
+                Bid bid = a.bidList.getBid(i);
+                if (bid.amount > highestAmount) {
+                    highestAmount = bid.amount;
+                    bidderName = App.getBidderNameFromId(bid.bidderID);
+                }
+            }
+
+            highestBidLabel.setText(highestAmount != 0  ? " €" + highestAmount : " No bids yet");
+            saleStatusLabel.setText(a.isSold ? " SOLD" : " FOR SALE");
+            highestBidderLabel.setText(" " + bidderName);
+
+            String detailsText =  "Title: " + a.getTitle() +
+                    "\nDescription: " + a.getDescription() +
+                    "\nOrigin Date: " + a.getDateOfOrigin().getDayOfMonth() + "-" + a.getDateOfOrigin().getMonthValue() + "-" + a.getDateOfOrigin().getYear() +
+                    "\nAsking Price: €" + a.getAskingPrice() +
+                    "\nImage: " + a.getImage();
+
+            if (a.isSold) {
+                detailsText += "\n\nDate Sold: " +  a.dateTimeOfSale.getDayOfMonth() + "-" + a.dateTimeOfSale.getMonthValue() + "-" + a.dateTimeOfSale.getYear() +
+                        "\nTime Sold: " + a.dateTimeOfSale.getHour() + ":" + a.dateTimeOfSale.getMinute() + ":" + a.dateTimeOfSale.getSecond() +
+                        "\nFinal Price: €" + a.finalPrice;
+            }
+
+            detailsArea.setText(detailsText);
 
             //so that clicking a white space in the treeView does not give an error
             if (item == null) return;
@@ -177,7 +184,7 @@ public class AuctionLotController {
             LocalDateTime date = bid.dateTimeOfBid;
             detailsArea.setText(
                     "Amount: " + bid.getAmount() +
-                    "\nBidder ID: " + bid.bidderID +
+                    "\nBidder: " + App.getBidderNameFromId(bid.bidderID) +
                     "\nDate: " + date.getDayOfMonth() + "-" + date.getMonthValue() + "-" + date.getYear() +
                     "\nTime: " + date.getHour() + ":" + date.getMinute() + ":" + date.getSecond()
             );
@@ -188,8 +195,22 @@ public class AuctionLotController {
     }
 
     //SELLING AUCTION LOT METHODS
-    //TODO
     public void acceptHighestBid(ActionEvent actionEvent) {
+        TreeItem<Object> item = ALtreeView.getSelectionModel().getSelectedItem();
+
+        if (item == null) return;
+
+        Object obj = item.getValue();
+        AuctionLot al = (AuctionLot) obj;
+
+        if (al.isSold || al.bidList.getBid(1) == null) return;
+
+        al.isSold = true;
+        al.dateTimeOfSale = LocalDateTime.now();
+        al.finalPrice = Double.parseDouble(highestBidLabel.getText().substring(2));
+        System.out.println(al.finalPrice);
+
+        selectItem();
 
     }
 
