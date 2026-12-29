@@ -24,6 +24,14 @@ public class Bid {
         this.amount = amount;
     }
 
+    public double getBidderID() {
+        return bidderID;
+    }
+
+    public void setBidderID(int bidderID) {
+        this.bidderID = bidderID;
+    }
+
     public LocalDateTime getDateOfBid() {
         return dateTimeOfBid;
     }

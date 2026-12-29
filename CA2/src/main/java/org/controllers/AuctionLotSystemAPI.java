@@ -40,7 +40,6 @@ public class AuctionLotSystemAPI {
     }
 
     //EDITING METHODS
-
     //modifies the same AL without replacing it, ensuring that Bids are left untouched
     public void editAuctionLot(AuctionLot lot, String title, String description, String type,
                                LocalDate dateOfOrigin, double askingPrice, String image) {
@@ -51,5 +50,10 @@ public class AuctionLotSystemAPI {
         lot.setDateOfOrigin(dateOfOrigin);
         lot.setAskingPrice(askingPrice);
         lot.setImage(image);
+    }
+
+    public void editBid(Bid bid, double amount, int bidderID) {
+        bid.setAmount(amount);
+        bid.setBidderID(bidderID);
     }
 }

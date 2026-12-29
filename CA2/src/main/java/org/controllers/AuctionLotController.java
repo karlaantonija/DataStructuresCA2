@@ -55,6 +55,11 @@ public class AuctionLotController {
 
     public VBox BidDeleteForm;
     public Button withdrawBidButton;
+    
+    // EDITING BID VARIABLES
+    public TextField editBidAmountField;
+    public ComboBox<String> editBidBidderField;
+    public Button editBidButton;
 
 
     @FXML
@@ -82,23 +87,15 @@ public class AuctionLotController {
             }
         }
 
+        // Add to bidder edit combo box
+        if (editBidBidderField != null) {
+            for (Bidder b : AuctionLotSystemAPI.bidderList) {
+                editBidBidderField.getItems().add(String.format("%04d", b.bidderIdentifier) + ": " + b.name);
+            }
+        }
 
-        //for TreeView. If statement is necessary because this controller is used by homepage.fxml too, and it doesn't have a treeView.
-        //It allows the user to select a campsite they added, so that they can add an auction lot to it.
         if (ALtreeView != null) {
             refreshTree();
-            //TreeItem<Object> rootItem = new TreeItem<>("Auction Lots");
-            //rootItem.setExpanded(true);
-            //ALtreeView.setRoot(rootItem);
-
-            ALtreeView.getSelectionModel()
-                    .selectedItemProperty()
-                    .addListener((obs, oldItem, newItem) -> {
-                        if (newItem != null) {
-                            selectItem();
-                        }
-                    });
-
         }
     }
 
@@ -144,7 +141,7 @@ public class AuctionLotController {
 
     }
 
-    //saving the edited version of AL
+    // EDITING METHODS
     public void saveLotChanges(ActionEvent event) {
 
         //retrieves the item the user clicked
@@ -186,7 +183,44 @@ public class AuctionLotController {
         detailsArea.setText("Auction Lot updated successfully");
     }
 
-    //SELECTING
+    public void editBidButtonClick(ActionEvent actionEvent) {
+        TreeItem<?> selected = ALtreeView.getSelectionModel().getSelectedItem();
+        Object obj = selected.getValue();
+
+        if(!(obj instanceof String) || !((String) obj).contains("Bid")) {
+            detailsArea.setText("Select an Bid first");
+            return;
+        }
+
+        // get bid key
+        String s = (String) obj;
+        int key = Integer.parseInt(s.substring(4));
+
+        // get auction lot parent
+        AuctionLot a = (AuctionLot) selected.getParent().getValue();
+
+        // get bid with hashing
+        Bid bid = a.bidList.getBid(key);
+
+        // get new fields
+        double newAmount;
+        try {
+            newAmount = Double.parseDouble(editBidAmountField.getText());
+        } catch (NumberFormatException e) {
+            detailsArea.setText("Amount must be a number");
+            return;
+        }
+        int newBidderID = Integer.parseInt(editBidBidderField.getValue().substring(0,4));
+
+        App.auctionLotSystemAPI.editBid(bid, newAmount, newBidderID);
+
+        refreshTree();
+        detailsArea.setText("Bid updated successfully");
+
+
+    }
+
+    //SELECTING METHOD
     public void selectItem() {
         TreeItem<Object> item = ALtreeView.getSelectionModel().getSelectedItem();
 
@@ -236,8 +270,8 @@ public class AuctionLotController {
         }
 
         else if(obj instanceof String && ((String) obj).contains("Bid")) {
+            //System.out.println("BID CLICKED");
             BidDeleteForm.setVisible(true);
-            System.out.println("BID CLICKED");
             ALVboxForm.setVisible(false);
             bidVboxForm.setVisible(false);
 
@@ -259,10 +293,16 @@ public class AuctionLotController {
                     "\nDate: " + date.getDayOfMonth() + "-" + date.getMonthValue() + "-" + date.getYear() +
                     "\nTime: " + date.getHour() + ":" + date.getMinute() + ":" + date.getSecond()
             );
-            } else{// the "Auction Lot" root node in TreeView: this is where you add a new Auction lot
-        ALVboxForm.setVisible(true);
-        detailsArea.setText("Select an Auction lot or Bid to view details.");
-    }
+
+            // fill in bid edit fields
+            editBidAmountField.setText(String.valueOf(bid.getAmount()));
+            editBidBidderField.setValue(String.format("%04d", bid.bidderID) + ": " + App.getBidderNameFromId(bid.bidderID));
+
+
+            } else {// the "Auction Lot" root node in TreeView: this is where you add a new Auction lot
+                ALVboxForm.setVisible(true);
+                detailsArea.setText("Select an Auction lot or Bid to view details.");
+            }
     }
 
     //SELLING AUCTION LOT METHODS
@@ -287,7 +327,6 @@ public class AuctionLotController {
     }
 
     //REMOVING METHODS
-
     public void removeAuctionLot(ActionEvent event) {
         TreeItem<Object> selected = ALtreeView.getSelectionModel().getSelectedItem();
 
@@ -345,6 +384,7 @@ public class AuctionLotController {
         });
     }
 
+    // REFRESH METHOD
     private void refreshTree() {
         if (ALtreeView == null) return;
 
@@ -370,6 +410,7 @@ public class AuctionLotController {
     }
 
 
+    // OTHER METHODS
     private void hideAllForms() {
         if (ALVboxForm != null) {
             ALVboxForm.setVisible(false);
@@ -392,6 +433,17 @@ public class AuctionLotController {
     public void ALeditView(ActionEvent event) {
         editVboxForm.setVisible(true);
         bidVboxForm.setVisible(false);
+
+        // fill in AL edit fields
+        AuctionLot al = (AuctionLot) ALtreeView.getSelectionModel().getSelectedItem().getValue();
+
+        editLotTitle.setText(al.title);
+        editLotDescription.setText(al.description);
+        editLotType.setValue(al.type);
+        editLotDateOfOrigin.setValue(al.dateOfOrigin);
+        editLotAskingPrice.setText(String.valueOf(al.askingPrice));
+        editLotImage.setText(al.image);
+
     }
 
     public void editGoBackButtonClick(ActionEvent event) {
