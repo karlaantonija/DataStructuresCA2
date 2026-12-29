@@ -68,29 +68,6 @@ public class MyLinkedList<T> implements Iterable<T> {
     }
 
 
-    //TODO check if it actually works
-    public void editList(int index, T newValue){
-        Node<T> currNode = this.first; //start at the head
-
-        if (index < 0) {
-            return;
-        }
-
-        //loop through the linked list
-        for(int i = 0; i < index; i++){
-
-            //checks whether the node exists
-            if (currNode == null) {
-                return;
-            }
-            //moves to the next node
-            currNode = currNode.next;
-        }
-
-        if (currNode != null) {
-            currNode.data = newValue; //replaces the node's value
-        }
-    }
 
 
 //    public void clearList() {
