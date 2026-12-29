@@ -88,28 +88,39 @@
                            </children>
                         </HBox>
                         <Button fx:id="acceptHighestBid" mnemonicParsing="false" onAction="#acceptHighestBid" text="Accept Highest Bid" />
-                        <Label layoutX="10.0" layoutY="10.0" prefHeight="48.0" prefWidth="175.0" text="Withdraw or Edit this Auction Lot" underline="true">
+                        <Label layoutX="10.0" layoutY="10.0" prefHeight="48.0" prefWidth="175.0" text="Withdraw this Auction Lot" underline="true">
                            <font>
                               <Font name="Arial Bold Italic" size="14.0" />
                            </font>
                         </Label>
-                        <Button fx:id="withdrawALButton" mnemonicParsing="false" onAction="#removeAuctionLot" text="Withdraw" />
-                        <Label prefHeight="48.0" prefWidth="175.0" text="Place a Bid" underline="true">
-                           <font>
-                              <Font name="Bookman Old Style Bold Italic" size="14.0" />
-                           </font>
-                        </Label>
-                        <Label styleClass="blue-label" text="Amount:" />
-                        <Label />
-                        <TextField fx:id="BidAmountField" prefHeight="25.0" prefWidth="203.0" />
-                        <Label />
-                        <HBox prefHeight="100.0" prefWidth="200.0">
+                        <HBox prefHeight="45.0" prefWidth="239.0">
                            <children>
-                              <Button fx:id="BidAddButton" mnemonicParsing="false" onAction="#addAuctionLot" text="Add" />
-                              <Label prefHeight="26.0" prefWidth="26.0" />
-                              <Button fx:id="BidDeleteButton" mnemonicParsing="false" onAction="#removeAuctionLot" text="Delete " />
+                              <Button fx:id="withdrawALButton" mnemonicParsing="false" onAction="#removeAuctionLot" text="Withdraw" />
+                              <Label prefHeight="17.0" prefWidth="12.0" />
+                              <Button fx:id="editALviewButton" mnemonicParsing="false" onAction="#ALeditView" text="Edit" />
                            </children>
                         </HBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0">
+                           <children>
+                              <Label prefHeight="48.0" prefWidth="175.0" text="Place a Bid" underline="true">
+                                 <font>
+                                    <Font name="Bookman Old Style Bold Italic" size="14.0" />
+                                 </font>
+                              </Label>
+                              <Label styleClass="blue-label" text="Amount:" />
+                              <TextField fx:id="BidAmountField" prefHeight="25.0" prefWidth="203.0" />
+                               <Label />
+                               <Label styleClass="blue-label" text="Bidder:" />
+                               <ComboBox fx:id="BidBidderField" prefWidth="150.0" />
+                               <Label />
+                               <HBox prefHeight="100.0" prefWidth="200.0">
+                                   <children>
+                                       <Button fx:id="BidAddButton" mnemonicParsing="false" onAction="#addBidClick" text="Add" />
+                                       <Label prefHeight="26.0" prefWidth="26.0" />
+                                   </children>
+                               </HBox>
+                           </children>
+                        </VBox>
                      </children>
                   </VBox>
                   <VBox fx:id="BidDeleteForm" layoutY="15.0" prefHeight="545.0" prefWidth="253.0" visible="false">
@@ -120,6 +131,35 @@
                            </font>
                         </Label>
                         <Button fx:id="withdrawBidButton" mnemonicParsing="false" onAction="#removeBid" text="Withdraw" />
+                     </children>
+                  </VBox>
+                  <VBox fx:id="editVboxForm" layoutY="30.0" prefHeight="478.0" prefWidth="252.0">
+                     <children>
+                        <Label text="Title:" />
+                        <TextField fx:id="editLotTitle" />
+                        <Label />
+                        <Label text="Description:" />
+                        <TextField fx:id="editLotDescription" />
+                        <Label layoutX="10.0" layoutY="159.0" />
+                        <Label text="Type:" />
+                        <ComboBox fx:id="editLotType" prefWidth="150.0" />
+                        <Label layoutX="10.0" layoutY="203.0" />
+                        <Label text="Origin Date:" />
+                        <DatePicker fx:id="editLotDateOfOrigin" />
+                        <Label layoutX="10.0" layoutY="247.0" />
+                        <Label text="Asking Price:" />
+                        <TextField fx:id="editLotAskingPrice" />
+                        <Label layoutX="10.0" layoutY="54.0" />
+                        <Label text="Image:" />
+                        <TextField fx:id="editLotImage" />
+                        <Label layoutX="10.0" layoutY="298.0" />
+                        <HBox prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <Button fx:id="editSaveButton" mnemonicParsing="false" onAction="#saveLotChanges" text="Save Changes" />
+                              <Label prefHeight="17.0" prefWidth="10.0" />
+                              <Button fx:id="editGoBackButton" mnemonicParsing="false" onAction="#editGoBackButtonClick" text="Go Back" />
+                           </children>
+                        </HBox>
                      </children>
                   </VBox>
                </children>
