@@ -38,7 +38,7 @@ public class AuctionLot {
     }
 
 
-    //GETTERS AND SETTERS
+    //GETTERS
     public String getTitle() {
         return title;
     }
@@ -63,9 +63,36 @@ public class AuctionLot {
         return image;
     }
 
+    //SETTERS necessary for editing information because we don't want to affect Bids
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public void setDateOfOrigin(LocalDate dateOfOrigin) {
+        this.dateOfOrigin = dateOfOrigin;
+    }
+
+    public void setAskingPrice(double askingPrice) {
+        this.askingPrice = askingPrice;
+    }
+
+    public void setImage(String image) {
+        this.image = image;
+    }
+
     public void setAuctionLotIdentifier(int auctionLotIdentifier) {
         this.auctionLotIdentifier = auctionLotIdentifier;
     }
+
 
     public MyHashTable getBids() {
         return bidList;

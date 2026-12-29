@@ -11,7 +11,9 @@ import org.models.Bid;
 import org.models.Bidder;
 import org.utils.MyIterator;
 
+import javax.swing.*;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class AuctionLotController {
@@ -37,6 +39,15 @@ public class AuctionLotController {
     public Label highestBidderLabel;
     public Label saleStatusLabel;
 
+    //EDITING AN AUCTION LOT
+    public TextField editLotTitle;
+    public TextField editLotDescription;
+    public ComboBox<String> editLotType;
+    public DatePicker editLotDateOfOrigin;
+    public TextField editLotAskingPrice;
+    public TextField editLotImage;
+    public VBox editVboxForm;
+
     // BID VARIABLES
     public TextField BidAmountField;
     public ComboBox<String> BidBidderField;
@@ -54,9 +65,14 @@ public class AuctionLotController {
             ALVboxForm.setVisible(true);
         }
 
-        //for Plot type combobox
+        //for AL type combobox
         if (ALtypeBox != null) {
             ALtypeBox.getItems().addAll("Porcelain","Art", "Furniture", "Tech", "Literature");
+        }
+
+        //for AL edit type combobox
+        if (editLotType != null) {
+            editLotType.getItems().addAll("Porcelain","Art", "Furniture", "Tech", "Literature");
         }
 
         // Add to bidder combo box
@@ -66,8 +82,22 @@ public class AuctionLotController {
             }
         }
 
+
+        //for TreeView. If statement is necessary because this controller is used by homepage.fxml too, and it doesn't have a treeView.
+        //It allows the user to select a campsite they added, so that they can add an auction lot to it.
         if (ALtreeView != null) {
             refreshTree();
+            //TreeItem<Object> rootItem = new TreeItem<>("Auction Lots");
+            //rootItem.setExpanded(true);
+            //ALtreeView.setRoot(rootItem);
+
+            ALtreeView.getSelectionModel()
+                    .selectedItemProperty()
+                    .addListener((obs, oldItem, newItem) -> {
+                        if (newItem != null) {
+                            selectItem();
+                        }
+                    });
 
         }
     }
@@ -112,7 +142,48 @@ public class AuctionLotController {
         selectItem();
         refreshTree();
 
+    }
 
+    //saving the edited version of AL
+    public void saveLotChanges(ActionEvent event) {
+
+        //retrieves the item the user clicked
+        TreeItem<?> selected = ALtreeView.getSelectionModel().getSelectedItem();
+
+        if (selected == null || !(selected.getValue() instanceof AuctionLot)) {
+            detailsArea.setText("Select an Auction Lot first");
+            return;
+        }
+
+        //selectedLot refrences the existing AL
+        AuctionLot selectedLot = (AuctionLot) selected.getValue();
+
+        String newName = editLotTitle.getText();
+        String newDescription = editLotDescription.getText();
+        String newType = editLotType.getValue();
+        LocalDate newDateOfOrigin = editLotDateOfOrigin.getValue();
+        double newAskingPrice;
+
+        try {
+            newAskingPrice = Double.parseDouble(editLotAskingPrice.getText());
+        } catch (NumberFormatException e) {
+            detailsArea.setText("Asking price must be a number");
+            return;
+        }
+        String newImage = editLotImage.getText();
+
+        App.auctionLotSystemAPI.editAuctionLot(
+                selectedLot,
+                newName,
+                newDescription,
+                newType,
+                newDateOfOrigin,
+                newAskingPrice,
+                newImage
+        );
+
+        refreshTree();
+        detailsArea.setText("Auction Lot updated successfully");
     }
 
     //SELECTING
@@ -184,7 +255,7 @@ public class AuctionLotController {
             LocalDateTime date = bid.dateTimeOfBid;
             detailsArea.setText(
                     "Amount: " + bid.getAmount() +
-                    "\nBidder: " + App.getBidderNameFromId(bid.bidderID) +
+                    "\nBidder ID: " + bid.bidderID +
                     "\nDate: " + date.getDayOfMonth() + "-" + date.getMonthValue() + "-" + date.getYear() +
                     "\nTime: " + date.getHour() + ":" + date.getMinute() + ":" + date.getSecond()
             );
@@ -206,6 +277,7 @@ public class AuctionLotController {
         if (al.isSold || al.bidList.getBid(1) == null) return;
 
         al.isSold = true;
+        acceptHighestBid.setDisable(al.isSold);
         al.dateTimeOfSale = LocalDateTime.now();
         al.finalPrice = Double.parseDouble(highestBidLabel.getText().substring(2));
         System.out.println(al.finalPrice);
@@ -307,9 +379,24 @@ public class AuctionLotController {
             bidVboxForm.setVisible(false);
         }
 
+        if (editVboxForm != null) {
+            editVboxForm.setVisible(false);
+        }
+
+
         if (BidDeleteForm != null) {
             BidDeleteForm.setVisible(false);
         }
+    }
+
+    public void ALeditView(ActionEvent event) {
+        editVboxForm.setVisible(true);
+        bidVboxForm.setVisible(false);
+    }
+
+    public void editGoBackButtonClick(ActionEvent event) {
+        bidVboxForm.setVisible(true);
+        editVboxForm.setVisible(false);
     }
 
     public void backButtonClick()  throws IOException {

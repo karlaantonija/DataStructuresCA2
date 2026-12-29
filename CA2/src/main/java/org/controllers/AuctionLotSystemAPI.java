@@ -5,6 +5,8 @@ import org.models.Bid;
 import org.models.Bidder;
 import org.utils.MyLinkedList;
 
+import java.time.LocalDate;
+
 public class AuctionLotSystemAPI {
 
     public static MyLinkedList<AuctionLot> auctionLotList = new MyLinkedList<>();
@@ -35,5 +37,19 @@ public class AuctionLotSystemAPI {
 
     public boolean removeBid(AuctionLot auctionLot, Bid bid) {
         return auctionLot.getBids().remove(bid);
+    }
+
+    //EDITING METHODS
+
+    //modifies the same AL without replacing it, ensuring that Bids are left untouched
+    public void editAuctionLot(AuctionLot lot, String title, String description, String type,
+                               LocalDate dateOfOrigin, double askingPrice, String image) {
+
+        lot.setTitle(title);
+        lot.setDescription(description);
+        lot.setType(type);
+        lot.setDateOfOrigin(dateOfOrigin);
+        lot.setAskingPrice(askingPrice);
+        lot.setImage(image);
     }
 }

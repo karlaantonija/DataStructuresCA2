@@ -3,6 +3,7 @@ package org.utils;
 import java.util.Iterator;
 import java.util.Objects;
 
+
 public class MyLinkedList<T> implements Iterable<T> {
     public Node<T> first = null;
     public Iterator<T> itr = this.iterator();
@@ -65,6 +66,9 @@ public class MyLinkedList<T> implements Iterable<T> {
 
         return false;
     }
+
+
+
 
 //    public void clearList() {
 //        Node<T> current = first;
