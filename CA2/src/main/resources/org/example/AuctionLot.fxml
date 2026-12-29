@@ -88,7 +88,7 @@
                            </children>
                         </HBox>
                         <Button fx:id="acceptHighestBid" mnemonicParsing="false" onAction="#acceptHighestBid" text="Accept Highest Bid" />
-                        <Label layoutX="10.0" layoutY="10.0" prefHeight="48.0" prefWidth="175.0" text="Withdraw this Auction Lot" underline="true">
+                        <Label layoutX="10.0" layoutY="10.0" prefHeight="48.0" prefWidth="175.0" text="Withdraw or Edit this Auction Lot" underline="true">
                            <font>
                               <Font name="Arial Bold Italic" size="14.0" />
                            </font>
@@ -103,13 +103,11 @@
                         <Label />
                         <TextField fx:id="BidAmountField" prefHeight="25.0" prefWidth="203.0" />
                         <Label />
-                        <Label styleClass="blue-label" text="Bidder:" />
-                        <ComboBox fx:id="BidBidderField" prefWidth="150.0" />
-                        <Label />
                         <HBox prefHeight="100.0" prefWidth="200.0">
                            <children>
-                              <Button fx:id="BidAddButton" mnemonicParsing="false" onAction="#addBidClick" text="Add" />
+                              <Button fx:id="BidAddButton" mnemonicParsing="false" onAction="#addAuctionLot" text="Add" />
                               <Label prefHeight="26.0" prefWidth="26.0" />
+                              <Button fx:id="BidDeleteButton" mnemonicParsing="false" onAction="#removeAuctionLot" text="Delete " />
                            </children>
                         </HBox>
                      </children>
