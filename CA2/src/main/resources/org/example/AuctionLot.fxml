@@ -93,7 +93,7 @@
                               <Button fx:id="editALviewButton" mnemonicParsing="false" onAction="#ALeditView" text="Edit" />
                            </children>
                         </HBox>
-                        <VBox prefHeight="200.0" prefWidth="100.0">
+                        <VBox fx:id="placeBidForm" prefHeight="200.0" prefWidth="100.0">
                            <children>
                               <Label prefHeight="48.0" prefWidth="175.0" text="Place a Bid" underline="true">
                                  <font>
