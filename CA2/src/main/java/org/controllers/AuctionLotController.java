@@ -52,7 +52,7 @@ public class AuctionLotController {
     public TextField BidAmountField;
     public ComboBox<String> BidBidderField;
     public Button BidAddButton;
-
+    public VBox placeBidForm;
     public VBox BidDeleteForm;
     public Button withdrawBidButton;
     
@@ -318,6 +318,7 @@ public class AuctionLotController {
 
         al.isSold = true;
         acceptHighestBid.setDisable(al.isSold);
+        placeBidForm.setDisable(al.isSold);
         al.dateTimeOfSale = LocalDateTime.now();
         al.finalPrice = Double.parseDouble(highestBidLabel.getText().substring(2));
         System.out.println(al.finalPrice);
@@ -423,7 +424,6 @@ public class AuctionLotController {
         if (editVboxForm != null) {
             editVboxForm.setVisible(false);
         }
-
 
         if (BidDeleteForm != null) {
             BidDeleteForm.setVisible(false);
