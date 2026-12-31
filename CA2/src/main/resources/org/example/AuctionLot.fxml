@@ -23,34 +23,27 @@
                <children>
                   <VBox fx:id="ALVboxForm" layoutY="15.0" prefHeight="547.0" prefWidth="239.0">
                      <children>
-                        <Label prefHeight="48.0" prefWidth="175.0" text="Add an Auction Lot" underline="true">
+                        <Label prefHeight="45.0" prefWidth="175.0" text="Add an Auction Lot" underline="true">
                            <font>
                               <Font name="Arial Bold Italic" size="14.0" />
                            </font>
                         </Label>
-                        <Label layoutX="10.0" layoutY="48.0" />
                         <Label text="Title:" />
-                        <Label />
                         <TextField fx:id="ALtitleField" />
                         <Label />
                         <Label text="Description:" />
-                        <Label />
                         <TextField fx:id="ALdescriptionField" />
                         <Label />
                         <Label text="Type:" />
-                        <Label />
                         <ComboBox fx:id="ALtypeBox" prefWidth="150.0" />
                         <Label />
                         <Label text="Origin Date:" />
-                        <Label />
                         <DatePicker fx:id="ALoriginDate" />
                         <Label />
                         <Label text="Asking Price:" />
-                        <Label />
                         <TextField fx:id="ALaskingPriceField" />
                         <Label />
                         <Label text="Image:" />
-                        <Label />
                         <TextField fx:id="ALimageField" />
                         <Label />
                         <HBox prefHeight="100.0" prefWidth="200.0">
@@ -62,7 +55,7 @@
                         </HBox>
                      </children>
                   </VBox>
-                  <VBox fx:id="bidVboxForm" prefHeight="498.0" prefWidth="239.0">
+                  <VBox fx:id="bidVboxForm" prefHeight="554.0" prefWidth="249.0">
                      <children>
                         <Label layoutX="10.0" layoutY="110.0" prefHeight="48.0" prefWidth="175.0" text="Sell this Auction Lot" underline="true">
                            <font>
@@ -88,12 +81,12 @@
                            </children>
                         </HBox>
                         <Button fx:id="acceptHighestBid" mnemonicParsing="false" onAction="#acceptHighestBid" text="Accept Highest Bid" />
-                        <Label layoutX="10.0" layoutY="10.0" prefHeight="48.0" prefWidth="175.0" text="Withdraw this Auction Lot" underline="true">
+                        <Label layoutX="10.0" layoutY="10.0" prefHeight="48.0" prefWidth="234.0" text="Withdraw or Edit this Auction Lot" underline="true">
                            <font>
                               <Font name="Arial Bold Italic" size="14.0" />
                            </font>
                         </Label>
-                        <HBox prefHeight="45.0" prefWidth="239.0">
+                        <HBox prefHeight="57.0" prefWidth="239.0">
                            <children>
                               <Button fx:id="withdrawALButton" mnemonicParsing="false" onAction="#removeAuctionLot" text="Withdraw" />
                               <Label prefHeight="17.0" prefWidth="12.0" />
@@ -107,6 +100,7 @@
                                     <Font name="Bookman Old Style Bold Italic" size="14.0" />
                                  </font>
                               </Label>
+                              <Label prefHeight="17.0" prefWidth="12.0" />
                               <Label styleClass="blue-label" text="Amount:" />
                               <TextField fx:id="BidAmountField" prefHeight="25.0" prefWidth="203.0" />
                                <Label />
@@ -122,8 +116,11 @@
                            </children>
                         </VBox>
                      </children>
+                     <padding>
+                        <Insets bottom="25.0" left="5.0" right="5.0" top="15.0" />
+                     </padding>
                   </VBox>
-                  <VBox fx:id="BidDeleteForm" layoutY="15.0" prefHeight="545.0" prefWidth="253.0" visible="false">
+                  <VBox fx:id="BidDeleteForm" layoutY="15.0" prefHeight="545.0" prefWidth="253.0">
                      <children>
                         <Label prefHeight="48.0" prefWidth="175.0" text="Withdraw this Bid" underline="true">
                            <font>
@@ -131,7 +128,7 @@
                            </font>
                         </Label>
                         <Button fx:id="withdrawBidButton" mnemonicParsing="false" onAction="#removeBid" text="Withdraw" />
-                        <Label prefHeight="48.0" prefWidth="175.0" underline="true">
+                        <Label prefHeight="18.0" prefWidth="175.0" underline="true">
                            <font>
                               <Font name="Arial Bold Italic" size="14.0" />
                            </font>
@@ -143,18 +140,13 @@
                                     <Font name="Bookman Old Style Bold Italic" size="14.0" />
                                  </font>
                               </Label>
-                              <Label prefHeight="48.0" prefWidth="175.0" underline="true">
-                                 <font>
-                                    <Font name="Bookman Old Style Bold Italic" size="14.0" />
-                                 </font>
-                              </Label>
                               <Label styleClass="blue-label" text="Amount:" />
                               <TextField fx:id="editBidAmountField" prefHeight="25.0" prefWidth="203.0" />
                               <Label />
                               <Label styleClass="blue-label" text="Bidder:" />
                               <ComboBox fx:id="editBidBidderField" prefWidth="150.0" />
                               <Label />
-                              <Button fx:id="editBidButton" mnemonicParsing="false" onAction="#editBidButtonClick" text="Edit" />
+                              <Button fx:id="editBidButton" mnemonicParsing="false" onAction="#editBidButtonClick" text="Save Changes" />
                            </children>
                         </VBox>
                      </children>
@@ -187,6 +179,9 @@
                            </children>
                         </HBox>
                      </children>
+                     <padding>
+                        <Insets bottom="15.0" left="5.0" right="5.0" />
+                     </padding>
                   </VBox>
                </children>
                <padding>
