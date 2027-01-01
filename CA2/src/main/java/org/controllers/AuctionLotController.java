@@ -115,6 +115,13 @@ public class AuctionLotController {
                 askingPrice, ALimageField.getText());
         App.auctionLotSystemAPI.addAuctionLot(auctionLot);
         refreshTree();
+
+        ALtitleField.setText(null);
+        ALdescriptionField.setText(null);
+        ALtypeBox.setValue(null);
+        ALoriginDate.setValue(null);
+        ALaskingPriceField.setText(null);
+        ALimageField.setText(null);
     }
 
     public void addBidClick(ActionEvent actionEvent) {

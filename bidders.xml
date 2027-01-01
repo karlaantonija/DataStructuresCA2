@@ -1,0 +1,59 @@
+<object-stream>
+  <org.utils.MyLinkedList>
+    <first>
+      <data class="org.models.Bidder">
+        <name>Aimee Kelly</name>
+        <address>11 street, Tramore</address>
+        <telephone>5558386032</telephone>
+        <email>aimeekelly@gmail.com</email>
+        <bidderIdentifier>1</bidderIdentifier>
+      </data>
+      <next>
+        <data class="org.models.Bidder">
+          <name>Karla Lucic</name>
+          <address>46 street, Waterford</address>
+          <telephone>5559385732</telephone>
+          <email>karlalucic@gmail.com</email>
+          <bidderIdentifier>2</bidderIdentifier>
+        </data>
+        <next>
+          <data class="org.models.Bidder">
+            <name>John Smith</name>
+            <address>33 street Waterford</address>
+            <telephone>5559371943</telephone>
+            <email>johnsmith@gmail.com</email>
+            <bidderIdentifier>3</bidderIdentifier>
+          </data>
+          <next>
+            <data class="org.models.Bidder">
+              <name>Jack Frost</name>
+              <address>25 north pole</address>
+              <telephone>5552610642</telephone>
+              <email>jackfrost@gmail.com</email>
+              <bidderIdentifier>4</bidderIdentifier>
+            </data>
+            <next>
+              <data class="org.models.Bidder">
+                <name>Bruce Wayne</name>
+                <address>55 gotham</address>
+                <telephone>55574283756</telephone>
+                <email>batman@gmail.com</email>
+                <bidderIdentifier>5</bidderIdentifier>
+              </data>
+              <next>
+                <data class="org.models.Bidder">
+                  <name>Gwen Stacy</name>
+                  <address>555 new york</address>
+                  <telephone>55547394832</telephone>
+                  <email>spidergwen@gmail.com</email>
+                  <bidderIdentifier>6</bidderIdentifier>
+                </data>
+              </next>
+            </next>
+          </next>
+        </next>
+      </next>
+    </first>
+    <itr class="org.utils.MyIterator"/>
+  </org.utils.MyLinkedList>
+</object-stream>

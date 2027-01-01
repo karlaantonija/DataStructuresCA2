@@ -16,6 +16,8 @@
             <Font name="Bookman Old Style" size="25.0" />
          </font>
       </Label>
-      <Button fx:id="quitButton" layoutX="332.0" layoutY="358.0" mnemonicParsing="false" onAction="#quitPage" text="Quit" />
+      <Button fx:id="quitButton" layoutX="332.0" layoutY="413.0" mnemonicParsing="false" onAction="#quitPage" text="Quit" />
+      <Button fx:id="saveButton" layoutX="190.0" layoutY="363.0" mnemonicParsing="false" onAction="#saveButtonClick" text="Save Current System" />
+      <Button fx:id="loadButton" layoutX="392.0" layoutY="363.0" mnemonicParsing="false" onAction="#loadButtonClick" text="Load Saved System" />
    </children>
 </Pane>

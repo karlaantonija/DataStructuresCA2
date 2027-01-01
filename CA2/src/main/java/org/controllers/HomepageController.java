@@ -15,6 +15,8 @@ public class HomepageController {
     public Button searchAuctionLotScene;
     public Button searchBidderScene;
     public Button quitButton;
+    public Button saveButton;
+    public Button loadButton;
 
     //SCENE CHANGES METHODS
     public void addAuctionLotView(ActionEvent event) throws IOException {
@@ -36,5 +38,21 @@ public class HomepageController {
     public void quitPage(){
         Stage stage = (Stage) quitButton.getScene().getWindow();
         stage.close();
+    }
+
+    public void saveButtonClick(ActionEvent actionEvent) {
+        try {
+            App.auctionLotSystemAPI.saveAll();
+        } catch (Exception e) {
+            System.err.println("Error saving to file: " + e);
+        }
+    }
+
+    public void loadButtonClick(ActionEvent actionEvent) {
+        try {
+            App.auctionLotSystemAPI.loadAll();
+        } catch (Exception e) {
+            System.err.println("Error reading from file: " + e);
+        }
     }
 }
