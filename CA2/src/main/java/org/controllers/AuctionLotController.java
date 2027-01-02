@@ -394,7 +394,7 @@ public class AuctionLotController {
 
         for (AuctionLot currentLot : App.auctionLotSystemAPI.getAuctionLots()) {
             TreeItem<Object> AuctionLotObject = new TreeItem<>(currentLot);
-            AuctionLotObject.setExpanded(true);
+            //AuctionLotObject.setExpanded(true);
 
 
             for (int i = 1; i <= currentLot.bidIDCounter-1; i++) {
